@@ -1203,7 +1203,13 @@ function calcCompat(){
   document.getElementById('my-strategy-ng').textContent=st.ng;
 
   /* あなたの見え方 */
-  document.getElementById('how-seen').textContent=`相手の目には、あなたは「${A[mHy].表面.key}な人」として映っています。内面の「${A[mH].本質.key}」は伝わりにくい場合があります。判断・行動の場面では「${A[mIs].意思決定.key}」という特徴が出るため、相手はそこに驚きやギャップを感じることもあります。相手自身の表面（${A[oHy].emoji}${oHy}）は「${A[oHy].表面.key}」なので、第一印象では二人ともお互いの本質が見えにくい状態です。`;
+  document.getElementById('how-seen').innerHTML=`
+<ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
+  <li style="display:flex;gap:8px;align-items:flex-start"><span style="flex-shrink:0;font-size:.8rem;font-weight:700;color:#6d28d9;background:#ede9fe;border-radius:6px;padding:2px 7px;margin-top:2px">見え方</span><span style="font-size:.85rem;line-height:1.6">「<strong>${A[mHy].表面.key}</strong>な人」として映っている</span></li>
+  <li style="display:flex;gap:8px;align-items:flex-start"><span style="flex-shrink:0;font-size:.8rem;font-weight:700;color:#0369a1;background:#e0f2fe;border-radius:6px;padding:2px 7px;margin-top:2px">本音</span><span style="font-size:.85rem;line-height:1.6">内面の「<strong>${A[mH].本質.key}</strong>」は相手に伝わりにくい</span></li>
+  <li style="display:flex;gap:8px;align-items:flex-start"><span style="flex-shrink:0;font-size:.8rem;font-weight:700;color:#b45309;background:#fef3c7;border-radius:6px;padding:2px 7px;margin-top:2px">ギャップ</span><span style="font-size:.85rem;line-height:1.6">決断場面で「<strong>${A[mIs].意思決定.key}</strong>」が出て、相手が驚くことがある</span></li>
+  <li style="display:flex;gap:8px;align-items:flex-start"><span style="flex-shrink:0;font-size:.8rem;font-weight:700;color:#15803d;background:#dcfce7;border-radius:6px;padding:2px 7px;margin-top:2px">相手</span><span style="font-size:.85rem;line-height:1.6">相手の表面は${A[oHy].emoji}${oHy}「<strong>${A[oHy].表面.key}</strong>」。第一印象ではお互いの本質が見えにくい</span></li>
+</ul>`;
 
   /* タブ初期化 */
   switchCompatTab('general',document.querySelector('#compat-result .tab-btn'));
