@@ -190,6 +190,7 @@ p,li,.explain-item p,.ani-card .desc,.imp-desc,.info-box p{text-wrap:pretty}
 /* ── Two cols ── */
 .two-cols{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
 .info-box{background:#f8f8fc;border-radius:11px;padding:14px 15px}
+.hseen-li{display:flex;gap:8px;align-items:flex-start}
 .info-box .i-ttl{font-size:.7rem;font-weight:700;color:#888;margin-bottom:6px}
 .info-box p{font-size:.82rem;line-height:1.6}
 
@@ -243,7 +244,9 @@ p,li,.explain-item p,.ani-card .desc,.imp-desc,.info-box p{text-wrap:pretty}
   .explain-note{font-size:.85rem}
   .ani-card .desc{font-size:.85rem;line-height:1.65}
   .ani-card .attrs{font-size:.78rem}
-  .info-box p,.imp-desc{font-size:.88rem;line-height:1.7}
+  .info-box{padding:11px 12px}
+  .info-box p,.imp-desc{font-size:.84rem;line-height:1.65}
+  .hseen-li{flex-direction:column;gap:3px}
   .appeal-panel-list li{font-size:.86rem;line-height:1.65}
   .appeal-kw-chip{font-size:.84rem}
   .appeal-kw{font-size:1rem;line-height:1.7}
@@ -1205,10 +1208,10 @@ function calcCompat(){
   /* あなたの見え方 */
   document.getElementById('how-seen').innerHTML=`
 <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
-  <li style="display:flex;gap:8px;align-items:flex-start"><span style="flex-shrink:0;font-size:.8rem;font-weight:700;color:#6d28d9;background:#ede9fe;border-radius:6px;padding:2px 7px;margin-top:2px">見え方</span><span style="font-size:.85rem;line-height:1.6">「<strong>${A[mHy].表面.key}</strong>な人」として映っている</span></li>
-  <li style="display:flex;gap:8px;align-items:flex-start"><span style="flex-shrink:0;font-size:.8rem;font-weight:700;color:#0369a1;background:#e0f2fe;border-radius:6px;padding:2px 7px;margin-top:2px">本音</span><span style="font-size:.85rem;line-height:1.6">内面の「<strong>${A[mH].本質.key}</strong>」は相手に伝わりにくい</span></li>
-  <li style="display:flex;gap:8px;align-items:flex-start"><span style="flex-shrink:0;font-size:.8rem;font-weight:700;color:#b45309;background:#fef3c7;border-radius:6px;padding:2px 7px;margin-top:2px">ギャップ</span><span style="font-size:.85rem;line-height:1.6">決断場面で「<strong>${A[mIs].意思決定.key}</strong>」が出て、相手が驚くことがある</span></li>
-  <li style="display:flex;gap:8px;align-items:flex-start"><span style="flex-shrink:0;font-size:.8rem;font-weight:700;color:#15803d;background:#dcfce7;border-radius:6px;padding:2px 7px;margin-top:2px">相手</span><span style="font-size:.85rem;line-height:1.6">相手の表面は${A[oHy].emoji}${oHy}「<strong>${A[oHy].表面.key}</strong>」。第一印象ではお互いの本質が見えにくい</span></li>
+  <li class="hseen-li"><span style="flex-shrink:0;font-size:.78rem;font-weight:700;color:#6d28d9;background:#ede9fe;border-radius:6px;padding:2px 7px">見え方</span><span style="font-size:.85rem;line-height:1.6">「<strong>${A[mHy].表面.key}</strong>な人」として映っている</span></li>
+  <li class="hseen-li"><span style="flex-shrink:0;font-size:.78rem;font-weight:700;color:#0369a1;background:#e0f2fe;border-radius:6px;padding:2px 7px">本音</span><span style="font-size:.85rem;line-height:1.6">内面の「<strong>${A[mH].本質.key}</strong>」は相手に伝わりにくい</span></li>
+  <li class="hseen-li"><span style="flex-shrink:0;font-size:.78rem;font-weight:700;color:#b45309;background:#fef3c7;border-radius:6px;padding:2px 7px">ギャップ</span><span style="font-size:.85rem;line-height:1.6">決断場面で「<strong>${A[mIs].意思決定.key}</strong>」が出て、相手が驚くことがある</span></li>
+  <li class="hseen-li"><span style="flex-shrink:0;font-size:.78rem;font-weight:700;color:#15803d;background:#dcfce7;border-radius:6px;padding:2px 7px">相手</span><span style="font-size:.85rem;line-height:1.6">相手の表面は${A[oHy].emoji}${oHy}「<strong>${A[oHy].表面.key}</strong>」。第一印象ではお互いの本質が見えにくい</span></li>
 </ul>`;
 
   /* タブ初期化 */
